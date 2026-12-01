@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Joshua Wee: portfolio.
+    One hand-written file: semantic HTML + inline CSS. No JavaScript, no framework, no build step.
+    The only external request is Google Fonts (Geist + Geist Mono).
+    Search for "REPLACE" to find screenshot slots and "VERIFY" for placeholder facts to confirm.
+  -->
+  <title>Joshua Wee · Developer · ServiceNow, Python, JavaScript, Neo4j</title>
+  <meta name="description" content="Joshua Wee is a developer in Singapore. He models the process, proves it with data, then builds the software that runs it, on ServiceNow, Python, JavaScript and Neo4j.">
+  <meta name="author" content="Joshua Wee">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joshua Wee · Developer">
+  <meta property="og:description" content="ServiceNow workflows, Neo4j graph data and Python + LLM pipelines. Based in Singapore.">
+  <!-- REPLACE (optional): export a 1200×630 social preview, host it, then uncomment:
+  <meta property="og:image" content="https://your-domain.example/img/og-cover.png"> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121418'/%3E%3Crect x='.5' y='.5' width='31' height='31' rx='6.5' fill='none' stroke='%23353b44'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='13' font-weight='700' fill='%23f4b551'%3Ejw%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Joshua Wee",
+    "jobTitle": "Developer",
+    "email": "mailto:joshuaweeyongsun@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG" },
+    "knowsAbout": ["ServiceNow", "Python", "JavaScript", "Neo4j"],
+    "sameAs": ["https://sg.linkedin.com/in/joshua-wee-jwee", "https://github.com/yellowbravemountain"]
+  }
+  </script>
+  <style>
+    /* ==============================================================
+       1 Tokens          6 Section scaffolding    11 Contact footer
+       2 Base            7 About                  12 Hover (pointer devices only)
+       3 Utilities       8 Skills                 13 Breakpoints
+       4 Header + nav    9 Work                   14 Print
+       5 Hero           10 Experience
+       ============================================================== */
+    /* Breakpoints: 40rem (640) and 60rem (960) for layout; 22.5rem (360) only reveals the hero pill's location. */
+
+    /* 1 · Tokens ---------------------------------------------------- */
+    :root {
+      /* Colour. Ratios are WCAG contrast against --bg. */
+      --bg: #0c0d0f;
+      --surface: #121418;
+      --surface-2: #181b20;
+      --code-bg: #101215;
+      --line: #20242a;          /* hairlines (decorative) */
+      --line-strong: #353b44;   /* card borders (decorative) */
+      --line-control: #5d6570;  /* control borders, 3.3:1 */
+      --text: #eceef1;          /* 16.7:1 */
+      --text-2: #a7adb6;        /*  8.6:1 */
+      --text-3: #8a919b;        /*  6.1:1 */
+      --accent: #f4b551;        /* 10.7:1 */
+      --accent-hover: #f8c66f;
+      --accent-ink: #1b1305;    /* 10.1:1 on --accent */
+      --ok: #9fd8a8;            /* 11.9:1  status dot, code strings */
+      --code-key: #8ab4ff;      /*  9.3:1 */
+      --code-fn: #c4a0ff;       /*  9.1:1 */
+
+      /* Type */
+      --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --fs-xs: 0.75rem;                                         /* 12  labels, badges, meta */
+      --fs-sm: 0.875rem;                                        /* 14  nav, captions, lists */
+      --fs-base: 1rem;                                          /* 16  body */
+      --fs-md: 1.125rem;                                        /* 18  lead, timeline roles */
+      --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);          /* 20 to 24  statement, card titles */
+      --fs-xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);         /* 28 to 40  section titles */
+      --fs-display: clamp(2.75rem, 1.75rem + 4.4vw, 4.75rem);   /* 44 to 76  name */
+      --lh-tight: 1.04;
+      --lh-snug: 1.25;
+      --lh-body: 1.65;
+
+      /* Space: 4px base */
+      --s-1: 0.25rem;   /*  4 */
+      --s-2: 0.5rem;    /*  8 */
+      --s-3: 0.75rem;   /* 12 */
+      --s-4: 1rem;      /* 16 */
+      --s-5: 1.5rem;    /* 24 */
+      --s-6: 2rem;      /* 32 */
+      --s-7: 3rem;      /* 48 */
+      --s-8: 4rem;      /* 64 */
+      --s-9: 6rem;      /* 96 */
+      --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);        /* 64 to 128 */
+      --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);   /* 20 to 40 */
+      --container: 70rem;                                  /* 1120 */
+      --nav-h: 3.5rem;                                     /* 56 */
+
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    /* 2 · Base ------------------------------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--nav-h) + var(--s-4));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    body {
+      margin: 0;
+      min-width: 20rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: var(--lh-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    strong { font-weight: 600; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    [tabindex="-1"]:focus { outline: none; }
+
+    /* 3 · Utilities ------------------------------------------------- */
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .text-link {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--line-control);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    /* 4 · Header + nav ---------------------------------------------- */
+    .skip-link {
+      position: fixed;
+      top: var(--s-3);
+      left: var(--s-3);
+      z-index: 100;
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(calc(-100% - var(--s-6)));
+    }
+    .skip-link:focus { transform: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgb(12 13 15 / 0.92);
+    }
+    @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      .site-header {
+        background: rgb(12 13 15 / 0.72);
+        -webkit-backdrop-filter: saturate(150%) blur(12px);
+        backdrop-filter: saturate(150%) blur(12px);
+      }
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      min-height: var(--nav-h);
+    }
+
+    /* Mobile: the hero already shows the name, so the bar is just the five links. */
+    .brand { display: none; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 1px solid var(--line-control);
+      border-radius: var(--radius-sm);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      /* Shrinks to 4px at 320px wide so all five links fit; scrolling is only a fallback. */
+      --link-pad: clamp(var(--s-1), 2.5vw - var(--s-1), var(--s-2));
+      display: flex;
+      flex: 1;
+      justify-content: space-between;
+      margin-inline: calc(var(--link-pad) * -1);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: var(--link-pad);
+      border-radius: var(--radius-sm);
+      color: var(--text-2);
+      font-size: var(--fs-sm);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    /* Inset ring so the scroll container cannot clip it. */
+    .nav-links a:focus-visible { outline-offset: -2px; }
+
+    /* 5 · Hero ------------------------------------------------------ */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-block: clamp(3rem, 1.5rem + 6vw, 7rem) var(--section-y);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(36rem 22rem at 8% -6%, rgb(244 181 81 / 0.07), transparent 70%),
+        linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 3rem 3rem,
+        linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 3rem 3rem;
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 20% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(ellipse 85% 70% at 20% 0%, #000 25%, transparent 75%);
+    }
+
+    .hero-grid { display: grid; gap: var(--s-7); }
+    .hero-copy, .hero-figure { min-width: 0; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-1) var(--s-3);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .status-loc { display: none; } /* shown from 360px up; it would wrap the pill at 320px */
+    .status-dot {
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgb(159 216 168 / 0.16);
+    }
+
+    .hero h1 {
+      margin-top: var(--s-5);
+      font-size: var(--fs-display);
+      font-weight: 650;
+      line-height: var(--lh-tight);
+      letter-spacing: -0.045em;
+    }
+    .role {
+      margin-top: var(--s-3);
+      color: var(--text-2);
+      font-size: var(--fs-md);
+      text-wrap: balance;
+    }
+    .role strong { color: var(--text); font-weight: 500; }
+    .statement {
+      max-width: 36ch;
+      margin-top: var(--s-5);
+      font-size: var(--fs-lg);
+      line-height: var(--lh-snug);
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      margin-top: var(--s-6);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-2);
+      min-height: 2.75rem;
+      padding: 0 var(--s-5);
+      border: 1px solid transparent; /* stays visible in forced-colours mode */
+      border-radius: var(--radius);
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .cta-row .btn { flex: 1 1 auto; } /* full-width when the pair wraps on small phones */
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-secondary { border-color: var(--line-control); color: var(--text); }
+
+    .code-card {
+      --code-pad: var(--s-3);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      background: var(--code-bg);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 2rem 4rem -2rem rgb(0 0 0 / 0.7);
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding: var(--s-3) var(--code-pad);
+      border-bottom: 1px solid var(--line);
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .code-file { color: var(--text-2); }
+    .code {
+      padding: var(--s-4) var(--code-pad);
+      overflow-x: auto;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      line-height: 1.75;
+    }
+    .code code { font: inherit; }
+    .tok-c { color: var(--text-3); }
+    .tok-k { color: var(--code-key); }
+    .tok-f { color: var(--code-fn); }
+    .tok-l { color: var(--accent); }
+    .tok-s { color: var(--ok); }
+
+    .code-result {
+      padding: var(--s-3) var(--code-pad) var(--s-4);
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      line-height: 1.6;
+    }
+    .code-result table { width: 100%; border-collapse: collapse; }
+    .code-result th {
+      padding: 0 var(--s-4) var(--s-2) 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text-3);
+      font-weight: 400;
+      text-align: left;
+    }
+    .code-result td {
+      padding: var(--s-2) var(--s-4) 0 0;
+      color: var(--text);
+      vertical-align: top;
+    }
+    .code-result th:first-child,
+    .code-result td:first-child { width: 3.5rem; }
+    .code-result td:first-child { color: var(--accent); }
+    .code-meta { margin-top: var(--s-3); color: var(--text-3); }
+
+    .hero-figure figcaption {
+      max-width: 52ch;
+      margin-top: var(--s-3);
+      color: var(--text-3);
+      font-size: var(--fs-sm);
+      text-wrap: pretty;
+    }
+
+    /* 6 · Section scaffolding --------------------------------------- */
+    .section {
+      padding-block: var(--section-y);
+      border-top: 1px solid var(--line);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--s-3);
+      max-width: 48rem;
+      margin-bottom: var(--s-7);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.04em;
+    }
+    .eyebrow::after {
+      content: "";
+      width: var(--s-7);
+      height: 1px;
+      background: var(--line-strong);
+    }
+    .idx { color: var(--accent); }
+    h2 {
+      font-size: var(--fs-xl);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .section-intro {
+      max-width: 62ch;
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+
+    /* 7 · About ----------------------------------------------------- */
+    .about-grid { display: grid; gap: var(--s-7); }
+    .prose p {
+      max-width: 62ch;
+      color: var(--text-2);
+      font-size: var(--fs-md);
+      text-wrap: pretty;
+    }
+    .prose p + p { margin-top: var(--s-5); }
+    .prose strong { color: var(--text); }
+
+    .facts {
+      align-self: start;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .facts > div {
+      display: grid;
+      gap: var(--s-1);
+      padding: var(--s-4) var(--s-5);
+    }
+    .facts > div + div { border-top: 1px solid var(--line); }
+    .facts dt {
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .facts dd { font-size: var(--fs-sm); }
+
+    /* 8 · Skills ---------------------------------------------------- */
+    .skills-grid { display: grid; gap: var(--s-4); }
+    .skill-group {
+      padding: var(--s-5);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .skill-group h3 {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .skill-desc {
+      margin-top: var(--s-1);
+      color: var(--text-3);
+      font-size: var(--fs-sm);
+    }
+    .skill-list {
+      margin-top: var(--s-4);
+      border-top: 1px solid var(--line);
+    }
+    .skill-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding-block: var(--s-2);
+      border-bottom: 1px solid var(--line);
+      color: var(--text-2);
+      font-size: var(--fs-sm);
+    }
+    .skill-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .skill-list .is-core { color: var(--text); font-weight: 500; }
+    .tag {
+      display: inline-block;
+      padding: 0 var(--s-2);
+      border: 1px solid rgb(244 181 81 / 0.45);
+      border-radius: 999px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* 9 · Work ------------------------------------------------------ */
+    .projects { display: grid; gap: var(--s-5); }
+    .project {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: border-color 0.2s ease;
+    }
+
+    .shot { border-bottom: 1px solid var(--line); }
+    /* A real <img> dropped into .shot gets the same 16:10 frame as the placeholder. */
+    .shot > img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .shot-ph {
+      --tint: 244 181 81;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: var(--s-1);
+      aspect-ratio: 16 / 10;
+      padding: var(--s-5);
+      outline: 1px dashed rgb(255 255 255 / 0.14);
+      outline-offset: calc(var(--s-3) * -1);
+      background:
+        radial-gradient(120% 100% at 0% 0%, rgb(var(--tint) / 0.22), transparent 55%),
+        radial-gradient(80% 70% at 100% 100%, rgb(var(--tint) / 0.08), transparent 60%),
+        radial-gradient(circle, rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 1rem 1rem,
+        var(--surface-2);
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+    .shot--blue .shot-ph   { --tint: 138 180 255; }
+    .shot--green .shot-ph  { --tint: 159 216 168; }
+    .shot--violet .shot-ph { --tint: 196 160 255; }
+    .ph-kicker {
+      color: rgb(var(--tint));
+      font-size: var(--fs-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ph-file { color: var(--text); font-size: var(--fs-sm); }
+    .ph-dims { color: var(--text-2); font-size: var(--fs-xs); }
+    .shot figcaption {
+      padding: var(--s-3) var(--s-5);
+      border-top: 1px solid var(--line);
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      line-height: 1.55;
+    }
+
+    .project-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: var(--s-4);
+      padding: var(--s-5);
+    }
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-1) var(--s-2);
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .project-meta > * + *::before {
+      content: "/";
+      content: "/" / "";
+      margin-right: var(--s-2);
+      color: var(--line-control);
+    }
+    .project h3 {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      line-height: var(--lh-snug);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .project-facts { display: grid; gap: var(--s-3); }
+    .project-facts dt {
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.04em;
+    }
+    .project-facts dd {
+      margin-top: 0.125rem;
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+    .project-facts .is-result dd { color: var(--text); }
+    .project-facts strong { color: var(--accent); }
+
+    .badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+    .badges li {
+      padding: 0.125rem var(--s-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--s-5);
+      margin-top: auto;
+      padding-top: var(--s-2);
+      border-top: 1px solid var(--line);
+    }
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      min-height: 2.75rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      text-decoration: none;
+    }
+
+    /* 10 · Experience ----------------------------------------------- */
+    .timeline { display: grid; gap: var(--s-6); max-width: 58rem; }
+    .tl-item {
+      position: relative;
+      display: grid;
+      gap: var(--s-1);
+      padding-left: var(--s-6);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      top: 0.3rem;
+      left: 0;
+      width: 0.6875rem;
+      height: 0.6875rem;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--bg);
+    }
+    .tl-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 1.25rem;
+      bottom: calc(var(--s-6) * -1);
+      left: calc(0.34375rem - 0.5px);
+      border-left: 1px solid var(--line-strong);
+    }
+    .tl-item--edu::before { border-color: var(--text-3); }
+    .tl-date {
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .tl-item h3 {
+      font-size: var(--fs-md);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+    .tl-org { display: block; color: var(--text-2); font-weight: 400; }
+    .tl-desc {
+      max-width: 62ch;
+      margin-top: var(--s-1);
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+    .timeline-more {
+      margin-top: var(--s-6);
+      padding-left: var(--s-6);
+      font-size: var(--fs-sm);
+    }
+
+    /* 11 · Contact footer ------------------------------------------- */
+    .site-footer {
+      padding-block: var(--section-y) var(--s-5);
+      border-top: 1px solid var(--line);
+      background: linear-gradient(to bottom, var(--bg), #08090b);
+    }
+    .contact-grid { display: grid; gap: var(--s-7); }
+    .contact-copy {
+      display: grid;
+      justify-items: start;
+      gap: var(--s-3);
+    }
+    .email {
+      margin-top: var(--s-4);
+      color: var(--text);
+      font-size: clamp(1.125rem, 0.75rem + 1.8vw, 2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.22em;
+      overflow-wrap: anywhere;
+      transition: color 0.15s ease;
+    }
+    .socials { border-top: 1px solid var(--line); }
+    .socials li { border-bottom: 1px solid var(--line); }
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      min-height: 3.5rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .socials .handle {
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      text-align: right;
+      overflow-wrap: anywhere;
+      transition: color 0.15s ease;
+    }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-1) var(--s-6);
+      margin-top: var(--s-8);
+      padding-top: var(--s-3);
+      border-top: 1px solid var(--line);
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .footer-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 1ch;
+      min-height: 2.75rem;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    /* 12 · Hover (pointer devices only, so taps don't leave sticky states) */
+    @media (hover: hover) {
+      .nav-links a:hover { color: var(--text); }
+      .nav-links .nav-cta:hover { border-color: var(--text-3); }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-secondary:hover { border-color: var(--text-3); background: var(--surface); }
+      .project:hover { border-color: var(--line-control); }
+      .project-links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+      .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+      .email:hover { color: var(--accent); }
+      .socials a:hover,
+      .socials a:hover .handle { color: var(--accent); }
+      .footer-bar a:hover { color: var(--text); }
+    }
+
+    /* 13 · Breakpoints (mobile-first) ------------------------------- */
+    @media (min-width: 22.5rem) {
+      .status-loc { display: inline; }
+    }
+
+    @media (min-width: 40rem) {
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s-3);
+        min-height: 2.75rem;
+        margin-right: auto;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      .nav-links {
+        flex: none;
+        align-items: center;
+        gap: var(--s-1);
+        margin-inline: 0;
+        overflow: visible;
+      }
+      .nav-links a { padding-inline: var(--s-3); }
+      .nav-links .nav-cta {
+        min-height: 2.25rem;
+        margin-left: var(--s-2);
+        border: 1px solid var(--line-control);
+        color: var(--text);
+      }
+
+      .code-card { --code-pad: var(--s-5); }
+      .code { font-size: var(--fs-sm); }
+
+      .cta-row .btn { flex: none; }
+      .facts > div {
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: var(--s-4);
+      }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-meta { column-gap: var(--s-3); }
+      .project-meta > * + *::before { margin-right: var(--s-3); }
+      .tl-org { display: inline; }
+      .tl-org::before { content: "·\00a0"; content: "·\00a0" / ""; }
+    }
+
+    @media (min-width: 60rem) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--s-8);
+      }
+      .about-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: var(--s-8);
+      }
+      .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-6);
+      }
+
+      .tl-item {
+        grid-template-columns: 9rem minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: var(--s-7);
+        padding-left: 0;
+      }
+      .tl-item::before { top: 0.45rem; left: calc(9rem + var(--s-7) / 2 - 0.34375rem); }
+      .tl-item:not(:last-child)::after { top: 1.4rem; left: calc(9rem + var(--s-7) / 2 - 0.5px); }
+      .tl-date { text-align: right; }
+      .timeline-more { padding-left: calc(9rem + var(--s-7)); }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        align-items: end;
+        column-gap: var(--s-8);
+      }
+    }
+
+    /* 14 · Print ---------------------------------------------------- */
+    @media print {
+      :root {
+        --bg: #fff; --surface: #fff; --surface-2: #fff; --code-bg: #fff;
+        --line: #ddd; --line-strong: #ccc; --line-control: #999;
+        --text: #111; --text-2: #333; --text-3: #555;
+        --accent: #7a4d00; --ok: #166534; --code-key: #1d4ed8; --code-fn: #6d28d9;
+      }
+      .skip-link, .site-header, .cta-row, .hero::before { display: none; }
+      .hero, .section, .site-footer { padding-block: 1.5rem; }
+      .project, .skill-group, .tl-item { break-inside: avoid; }
+      .code-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">jw</span>Joshua Wee</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <!-- VERIFY: availability line -->
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span>Open to developer roles<span class="status-loc"> · Singapore</span></span></p>
+          <h1 id="hero-title">Joshua Wee</h1>
+          <p class="role"><strong>Developer</strong> — ServiceNow, Python, JavaScript &amp; Neo4j</p>
+          <p class="statement">I model the process, prove it with data, then build the software that runs it.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-file">agent_route.cypher</span>
+              <span>db: app_ui</span>
+            </div>
+<pre class="code"><code><span class="tok-c">// fewest taps: Home → Review</span>
+<span class="tok-k">MATCH</span> (a:<span class="tok-l">Screen</span> {id: <span class="tok-s">'home'</span>}),
+      (b:<span class="tok-l">Screen</span> {id: <span class="tok-s">'review'</span>})
+<span class="tok-k">MATCH</span> p = <span class="tok-f">shortestPath</span>(
+  (a)-[:<span class="tok-l">TAPS_TO</span>*..8]-&gt;(b))
+<span class="tok-k">RETURN</span> <span class="tok-f">length</span>(p) <span class="tok-k">AS</span> taps,
+  [s <span class="tok-k">IN</span> <span class="tok-f">nodes</span>(p) | s.name] <span class="tok-k">AS</span> route</code></pre>
+            <div class="code-result">
+              <table>
+                <caption class="sr-only">Query result</caption>
+                <thead>
+                  <tr><th scope="col">taps</th><th scope="col">route</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>3</td><td>["Home", "Payments", "New transfer", "Review"]</td></tr>
+                </tbody>
+              </table>
+              <p class="code-meta">1 row · 6 ms</p>
+            </div>
+          </div>
+          <figcaption>Illustrative query from the OCBC work. Screens are nodes, taps are edges, and an AI agent asks the graph for the shortest route instead of guessing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01 About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">01</span> About</p>
+          <h2 id="about-title">I started by measuring processes. Now&nbsp;I&nbsp;build&nbsp;them.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="prose">
+            <p>I came to software through business analysis. At DBS I mapped how customers actually move through a branch, rebuilt that flow as an AnyLogic simulation, and tested queuing designs before anyone moved a counter. The one we recommended came out <strong>25% faster</strong>. The habit stuck: model the process, agree on what “better” means, then build.</p>
+            <p>Now I build on ServiceNow, Python, JavaScript and Neo4j: intake and approval flows plus a self-service portal for a government affairs organisation, a graph of a banking app’s screens that AI agents can route through, and a generative pipeline that turns game footage into ambient music. I do my best work where business rules, data and software meet.</p>
+          </div>
+
+          <!-- VERIFY: education and availability -->
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Singapore · UTC+8</dd></div>
+            <div><dt>Core stack</dt><dd>ServiceNow, Python, JavaScript, Neo4j</dd></div>
+            <div><dt>Focus</dt><dd>Workflow automation, graph data, applied AI</dd></div>
+            <div><dt>Education</dt><dd>B.Sc. Design &amp; Artificial Intelligence, SUTD</dd></div>
+            <div><dt>Open to</dt><dd>Developer roles and collaborations</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 Skills ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">02</span> Skills</p>
+          <h2 id="skills-title">Tools, grouped by the problems they solve.</h2>
+          <p class="section-intro">Items tagged <span class="tag">core</span> are what I reach for first. Everything else has come up on real client or team projects.</p>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Platforms</h3>
+            <p class="skill-desc">Where enterprise workflows live.</p>
+            <ul class="skill-list" role="list">
+              <li class="is-core">ServiceNow <span class="tag">core</span></li>
+              <li>Flow Designer &amp; IntegrationHub</li>
+              <li>Service Portal &amp; widgets</li>
+              <li>Business rules, Script Includes, ACLs</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <p class="skill-desc">What I write most days.</p>
+            <ul class="skill-list" role="list">
+              <li class="is-core">Python <span class="tag">core</span></li>
+              <li class="is-core">JavaScript <span class="tag">core</span></li>
+              <li>Cypher</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Data &amp; graph</h3>
+            <p class="skill-desc">How systems remember things.</p>
+            <ul class="skill-list" role="list">
+              <li class="is-core">Neo4j <span class="tag">core</span></li>
+              <li>Graph data modelling</li>
+              <li>pandas &amp; NumPy</li>
+              <li>Elasticsearch</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>AI &amp; ML</h3>
+            <p class="skill-desc">Models wired into workflows.</p>
+            <ul class="skill-list" role="list">
+              <li>LLM pipelines (Llama 2)</li>
+              <li>Mustango text-to-music</li>
+              <li>PyTorch image captioning</li>
+              <li>Streamlit prototypes</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Analysis &amp; simulation</h3>
+            <p class="skill-desc">Proving it before building it.</p>
+            <ul class="skill-list" role="list">
+              <li>AnyLogic</li>
+              <li>Discrete-event simulation</li>
+              <li>Process mapping</li>
+              <li>Requirements &amp; user stories</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tooling</h3>
+            <p class="skill-desc">Everything around the code.</p>
+            <ul class="skill-list" role="list">
+              <li>Git &amp; GitHub</li>
+              <li>Docker &amp; Compose</li>
+              <li>Jupyter</li>
+              <li>REST APIs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 Work ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">03</span> Work</p>
+          <h2 id="work-title">Four problems, four very different systems.</h2>
+          <p class="section-intro">Banking operations, government workflows and generative AI. Client work is described at the level I can share publicly; fuller walkthroughs are available on request.</p>
+        </header>
+
+        <div class="projects">
+
+          <article class="project" id="project-dbs" aria-labelledby="project-dbs-title">
+            <figure class="shot">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/dbs-queue-sim.png" width="1600" height="1000" loading="lazy"
+                        alt="AnyLogic simulation comparing the current and proposed branch queues"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: AnyLogic queue simulation">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/dbs-queue-sim.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>AnyLogic run comparing the current and proposed queues under identical arrival rates.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>DBS</span><span>Business analysis</span><time datetime="2023">2023</time></p>
+              <h3 id="project-dbs-title">Branch queuing, redesigned in simulation first</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Peak-hour queues ran long, and trialling a new layout on a live branch floor would be slow, costly and disruptive for customers.</dd></div>
+                <div><dt>Approach</dt><dd>Mapped the existing customer flow, rebuilt it as a discrete-event model in AnyLogic, then ran alternative queuing designs against the same demand.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>The proposed system came out <strong>25% faster</strong> than the current setup: evidence the team could act on before changing a single counter.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>AnyLogic</li>
+                <li>Discrete-event simulation</li>
+                <li>Process mapping</li>
+                <li>Queuing analysis</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=DBS%20queue%20simulation%20write-up">Ask for the simulation write-up<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-ocbc" aria-labelledby="project-ocbc-title">
+            <figure class="shot shot--blue">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/ocbc-ui-graph.png" width="1600" height="1000" loading="lazy"
+                        alt="Neo4j Browser view of the banking app graph, with screens as nodes and taps as edges"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: Neo4j graph of the app UI">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/ocbc-ui-graph.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Neo4j Browser: one slice of the app graph, with screens as nodes and taps and swipes as edges.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>OCBC</span><span>Data engineering</span><time datetime="2024">2024</time></p>
+              <h3 id="project-ocbc-title">A navigable graph of a banking app, built for AI agents</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>AI agents driving the app had no map of it, so they rediscovered screens by trial and error and failed in ways no one could trace.</dd></div>
+                <div><dt>Approach</dt><dd>Stored the UI in Neo4j: every screen and element a node, every tap or swipe an edge. Python loaders keep the graph current; Cypher queries hand an agent the shortest valid route to its goal.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>Agents query a route instead of guessing, and every step they take can be inspected and replayed in the graph.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>Neo4j</li>
+                <li>Cypher</li>
+                <li>Python</li>
+                <li>Graph modelling</li>
+                <li>LLM agents</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=OCBC%20UI%20graph%20architecture%20notes">Ask for the architecture notes<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-iris" aria-labelledby="project-iris-title">
+            <figure class="shot shot--green">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/iris-portal.png" width="1600" height="1000" loading="lazy"
+                        alt="IRIS Service Portal home page where civil servants raise and track requests"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: IRIS Service Portal">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/iris-portal.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Service Portal landing page: raise a request, check its status, see what is waiting on your approval.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>Government</span><span>ServiceNow</span><time datetime="2025">2025</time></p>
+              <h3 id="project-iris-title">IRIS: government workflows and a portal for civil servants</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>A government affairs organisation ran requests and approvals over email and spreadsheets, so no one had a single view of where a case stood.</dd></div>
+                <div><dt>Approach</dt><dd>Implemented the organisation’s intake, routing and approval flows in ServiceNow Flow Designer, with role-based access and SLA tracking, then built a Service Portal where civil servants submit, track and respond.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>One system of record for every case, and requesters can see status for themselves instead of chasing it over email.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>ServiceNow</li>
+                <li>Flow Designer</li>
+                <li>Service Portal</li>
+                <li>JavaScript (Glide)</li>
+                <li>ACLs</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=IRIS%20portal%20walkthrough">Ask for a portal walkthrough<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-playwrite" aria-labelledby="project-playwrite-title">
+            <figure class="shot shot--violet">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/playwrite-ui.png" width="1600" height="1000" loading="lazy"
+                        alt="PlayWrite Streamlit demo showing a game frame, its generated caption and the music prompt"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: PlayWrite Streamlit demo">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/playwrite-ui.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Streamlit demo: a game frame goes in; a caption, a music prompt and a 10-second ambient clip come out.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>SUTD</span><span>Generative AI</span><time datetime="2024">2024</time></p>
+              <h3 id="project-playwrite-title">PlayWrite: ambient game music, generated from game footage</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Small game teams need ambient music that fits each environment, but composing a cue per scene costs time and budget they rarely have.</dd></div>
+                <div><dt>Approach</dt><dd>Our team chained three models: an image captioner describes the scene, Llama 2 rewrites the caption as a music prompt, and Mustango generates the clip. We trained and compared CNN-LSTM, attention and transformer captioners on a filtered Flickr30k set.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>A working Streamlit demo: drop in a frame from your game and get a matching 10-second ambient clip back.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>Llama 2</li>
+                <li>Mustango</li>
+                <li>Streamlit</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/Jaywhisker/PlayWrite" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://drive.google.com/file/d/1jciEqOkL3KZIZOKlotGJbsOfMNt3Y_Nf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Project report<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 Experience ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">04</span> Experience</p>
+          <h2 id="experience-title">Where I’ve been building.</h2>
+        </header>
+
+        <!-- VERIFY: dates, titles and order are placeholders inferred from the project list. -->
+        <ol class="timeline" role="list">
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2025">2025</time> – Present</p>
+            <div class="tl-body">
+              <h3>ServiceNow Developer <span class="tl-org">IRIS, public sector</span></h3>
+              <p class="tl-desc">Implementing intake, routing and approval flows for a government affairs organisation, and building the Service Portal civil servants use to raise and track requests.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2024">2024</time></p>
+            <div class="tl-body">
+              <h3>Data Engineer <span class="tl-org">OCBC</span></h3>
+              <p class="tl-desc">Modelled a banking app’s UI as a Neo4j graph and wrote the Python loaders and Cypher queries that AI agents use to navigate it.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2023">2023</time></p>
+            <div class="tl-body">
+              <h3>Business Analyst <span class="tl-org">DBS</span></h3>
+              <p class="tl-desc">Simulated branch queuing in AnyLogic; the proposed design came out 25% faster than the existing setup.</p>
+            </div>
+          </li>
+          <li class="tl-item tl-item--edu">
+            <p class="tl-date"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></p>
+            <div class="tl-body">
+              <h3>B.Sc. Design &amp; Artificial Intelligence <span class="tl-org">SUTD</span></h3>
+              <p class="tl-desc">Deep learning, generative AI and design studios. Team projects included PlayWrite and Dreamscape, a generative planting-design tool built with HDB.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="timeline-more"><a class="text-link" href="https://sg.linkedin.com/in/joshua-wee-jwee" target="_blank" rel="noopener noreferrer">Full history on LinkedIn<span class="sr-only"> (opens in new tab)</span></a> <span aria-hidden="true">↗</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 05 Contact ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="idx">05</span> Contact</p>
+          <h2>Got a process that’s slower than it should be?</h2>
+          <p class="section-intro">I’m open to developer roles and collaborations: ServiceNow builds, graph data models, AI workflows, or the analysis that should come before any of them. Email is the fastest way to reach me.</p>
+          <a class="email" href="mailto:joshuaweeyongsun@gmail.com">joshuaweeyongsun@gmail.com</a>
+        </div>
+
+        <ul class="socials" role="list" aria-label="Elsewhere">
+          <li>
+            <a href="https://sg.linkedin.com/in/joshua-wee-jwee" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span class="handle">in/joshua-wee-jwee <span aria-hidden="true">↗</span></span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/yellowbravemountain" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span class="handle">@yellowbravemountain <span aria-hidden="true">↗</span></span>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:joshuaweeyongsun@gmail.com?subject=R%C3%A9sum%C3%A9%20request">
+              <span>Résumé</span>
+              <span class="handle">PDF on request <span aria-hidden="true">→</span></span>
+              <span class="sr-only">(email)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bar">
+        <p>© <time datetime="2026">2026</time> Joshua Wee · Singapore</p>
+        <p>Hand-written HTML &amp; CSS. No framework, no trackers.</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
