@@ -1,0 +1,146 @@
+    <!-- ============ 03 Work ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="idx">03</span> Work</p>
+          <h2 id="work-title">Four problems, four very different systems.</h2>
+          <p class="section-intro">Banking operations, government workflows and generative AI. Client work is described at the level I can share publicly; fuller walkthroughs are available on request.</p>
+        </header>
+
+        <div class="projects">
+
+          <article class="project" id="project-dbs" aria-labelledby="project-dbs-title">
+            <figure class="shot">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/dbs-queue-sim.png" width="1600" height="1000" loading="lazy"
+                        alt="AnyLogic simulation comparing the current and proposed branch queues"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: AnyLogic queue simulation">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/dbs-queue-sim.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>AnyLogic run comparing the current and proposed queues under identical arrival rates.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>DBS</span><span>Business analysis</span><time datetime="2023">2023</time></p>
+              <h3 id="project-dbs-title">Branch queuing, redesigned in simulation first</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Peak-hour queues ran long, and trialling a new layout on a live branch floor would be slow, costly and disruptive for customers.</dd></div>
+                <div><dt>Approach</dt><dd>Mapped the existing customer flow, rebuilt it as a discrete-event model in AnyLogic, then ran alternative queuing designs against the same demand.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>The proposed system came out <strong>25% faster</strong> than the current setup: evidence the team could act on before changing a single counter.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>AnyLogic</li>
+                <li>Discrete-event simulation</li>
+                <li>Process mapping</li>
+                <li>Queuing analysis</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=DBS%20queue%20simulation%20write-up">Ask for the simulation write-up<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-ocbc" aria-labelledby="project-ocbc-title">
+            <figure class="shot shot--blue">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/ocbc-ui-graph.png" width="1600" height="1000" loading="lazy"
+                        alt="Neo4j Browser view of the banking app graph, with screens as nodes and taps as edges"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: Neo4j graph of the app UI">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/ocbc-ui-graph.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Neo4j Browser: one slice of the app graph, with screens as nodes and taps and swipes as edges.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>OCBC</span><span>Data engineering</span><time datetime="2024">2024</time></p>
+              <h3 id="project-ocbc-title">A navigable graph of a banking app, built for AI agents</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>AI agents driving the app had no map of it, so they rediscovered screens by trial and error and failed in ways no one could trace.</dd></div>
+                <div><dt>Approach</dt><dd>Stored the UI in Neo4j: every screen and element a node, every tap or swipe an edge. Python loaders keep the graph current; Cypher queries hand an agent the shortest valid route to its goal.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>Agents query a route instead of guessing, and every step they take can be inspected and replayed in the graph.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>Neo4j</li>
+                <li>Cypher</li>
+                <li>Python</li>
+                <li>Graph modelling</li>
+                <li>LLM agents</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=OCBC%20UI%20graph%20architecture%20notes">Ask for the architecture notes<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-iris" aria-labelledby="project-iris-title">
+            <figure class="shot shot--green">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/iris-portal.png" width="1600" height="1000" loading="lazy"
+                        alt="IRIS Service Portal home page where civil servants raise and track requests"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: IRIS Service Portal">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/iris-portal.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Service Portal landing page: raise a request, check its status, see what is waiting on your approval.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>Government</span><span>ServiceNow</span><time datetime="2025">2025</time></p>
+              <h3 id="project-iris-title">IRIS: government workflows and a portal for civil servants</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>A government affairs organisation ran requests and approvals over email and spreadsheets, so no one had a single view of where a case stood.</dd></div>
+                <div><dt>Approach</dt><dd>Implemented the organisation’s intake, routing and approval flows in ServiceNow Flow Designer, with role-based access and SLA tracking, then built a Service Portal where civil servants submit, track and respond.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>One system of record for every case, and requesters can see status for themselves instead of chasing it over email.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>ServiceNow</li>
+                <li>Flow Designer</li>
+                <li>Service Portal</li>
+                <li>JavaScript (Glide)</li>
+                <li>ACLs</li>
+              </ul>
+              <p class="project-links">
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=IRIS%20portal%20walkthrough">Ask for a portal walkthrough<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project" id="project-playwrite" aria-labelledby="project-playwrite-title">
+            <figure class="shot shot--violet">
+              <!-- REPLACE: swap the .shot-ph div below for
+                   <img src="img/playwrite-ui.png" width="1600" height="1000" loading="lazy"
+                        alt="PlayWrite Streamlit demo showing a game frame, its generated caption and the music prompt"> -->
+              <div class="shot-ph" role="img" aria-label="Screenshot placeholder: PlayWrite Streamlit demo">
+                <span class="ph-kicker">Screenshot slot</span>
+                <span class="ph-file">img/playwrite-ui.png</span>
+                <span class="ph-dims">1600 × 1000 · 16:10</span>
+              </div>
+              <figcaption>Streamlit demo: a game frame goes in; a caption, a music prompt and a 10-second ambient clip come out.</figcaption>
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span>SUTD</span><span>Generative AI</span><time datetime="2024">2024</time></p>
+              <h3 id="project-playwrite-title">PlayWrite: ambient game music, generated from game footage</h3>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Small game teams need ambient music that fits each environment, but composing a cue per scene costs time and budget they rarely have.</dd></div>
+                <div><dt>Approach</dt><dd>Our team chained three models: an image captioner describes the scene, Llama 2 rewrites the caption as a music prompt, and Mustango generates the clip. We trained and compared CNN-LSTM, attention and transformer captioners on a filtered Flickr30k set.</dd></div>
+                <div class="is-result"><dt>Result</dt><dd>A working Streamlit demo: drop in a frame from your game and get a matching 10-second ambient clip back.</dd></div>
+              </dl>
+              <ul class="badges" role="list" aria-label="Tools used">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>Llama 2</li>
+                <li>Mustango</li>
+                <li>Streamlit</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/Jaywhisker/PlayWrite" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://drive.google.com/file/d/1jciEqOkL3KZIZOKlotGJbsOfMNt3Y_Nf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Project report<span class="sr-only"> (opens in new tab)</span> <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,45 @@
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <!-- VERIFY: availability line -->
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span>Open to developer roles<span class="status-loc"> · Singapore</span></span></p>
+          <h1 id="hero-title">Joshua Wee</h1>
+          <p class="role"><strong>Developer</strong> — ServiceNow, Python, JavaScript &amp; Neo4j</p>
+          <p class="statement">I model the process, prove it with data, then build the software that runs it.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-file">agent_route.cypher</span>
+              <span>db: app_ui</span>
+            </div>
+<pre class="code"><code><span class="tok-c">// fewest taps: Home → Review</span>
+<span class="tok-k">MATCH</span> (a:<span class="tok-l">Screen</span> {id: <span class="tok-s">'home'</span>}),
+      (b:<span class="tok-l">Screen</span> {id: <span class="tok-s">'review'</span>})
+<span class="tok-k">MATCH</span> p = <span class="tok-f">shortestPath</span>(
+  (a)-[:<span class="tok-l">TAPS_TO</span>*..8]-&gt;(b))
+<span class="tok-k">RETURN</span> <span class="tok-f">length</span>(p) <span class="tok-k">AS</span> taps,
+  [s <span class="tok-k">IN</span> <span class="tok-f">nodes</span>(p) | s.name] <span class="tok-k">AS</span> route</code></pre>
+            <div class="code-result">
+              <table>
+                <caption class="sr-only">Query result</caption>
+                <thead>
+                  <tr><th scope="col">taps</th><th scope="col">route</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>3</td><td>["Home", "Payments", "New transfer", "Review"]</td></tr>
+                </tbody>
+              </table>
+              <p class="code-meta">1 row · 6 ms</p>
+            </div>
+          </div>
+          <figcaption>Illustrative query from the OCBC work. Screens are nodes, taps are edges, and an AI agent asks the graph for the shortest route instead of guessing.</figcaption>
+        </figure>
+      </div>
+    </section>
