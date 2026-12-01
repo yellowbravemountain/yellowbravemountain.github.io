@@ -72,29 +72,54 @@
             </div>
           </article>
 
-
-
           <article class="project" id="project-ocbc" aria-labelledby="project-ocbc-title">
             <figure class="shot shot--blue">
-              <!-- REPLACE: swap the .shot-ph div below for
-                   <img src="img/ocbc-ui-graph.png" width="1600" height="1000" loading="lazy"
-                        alt="Neo4j Browser view of the banking app graph, with screens as nodes and taps as edges"> -->
-              <img src="img/ocbc.jpg" width="1600" height="1000" loading="lazy"
-                        alt="Neo4j Browser view of the banking app graph, with screens as nodes and taps as edges">
-                <span class="ph-kicker">Screenshot slot</span>
-                <span class="ph-file">img/ocbc.jpg</span>
-                <span class="ph-dims">1600 × 1000 · 16:10</span>
-              </div>
-              <figcaption>The team featured in the Design AI + Tech Awards</figcaption>
+              <img
+                src="img/ocbc.jpg"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                alt="Team presenting the OCBC project at the Design AI and Tech Awards">
+
+              <figcaption>
+                The team featured in the Design AI + Tech Awards
+              </figcaption>
             </figure>
+
             <div class="project-body">
-              <p class="project-meta"><span>OCBC</span><span>Data engineering</span><time datetime="2024">2024</time></p>
-              <h3 id="project-ocbc-title">A navigable graph of a banking app, built for AI agents</h3>
+              <p class="project-meta">
+                <span>OCBC</span>
+                <span>Data engineering</span>
+                <time datetime="2024">2024</time>
+              </p>
+
+              <h3 id="project-ocbc-title">
+                A navigable graph of a banking app, built for AI agents
+              </h3>
+
               <dl class="project-facts">
-                <div><dt>Problem</dt><dd>AI agents driving the app had no map of it, so they rediscovered screens by trial and error and failed in ways no one could trace.</dd></div>
-                <div><dt>Approach</dt><dd>Stored the UI in Neo4j: every screen and element a node, every tap or swipe an edge. Python loaders keep the graph current; Cypher queries hand an agent the shortest valid route to its goal.</dd></div>
-                <div class="is-result"><dt>Result</dt><dd>Agents query a route instead of guessing, and every step they take can be inspected and replayed in the graph.</dd></div>
+                <div>
+                  <dt>Problem</dt>
+                  <dd>
+                    AI agents driving the app had no map of it, so they rediscovered screens by trial and error and failed in ways no one could trace.
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>Approach</dt>
+                  <dd>
+                    Stored the UI in Neo4j: every screen and element a node, every tap or swipe an edge. Python loaders keep the graph current; Cypher queries hand an agent the shortest valid route to its goal.
+                  </dd>
+                </div>
+
+                <div class="is-result">
+                  <dt>Result</dt>
+                  <dd>
+                    Agents query a route instead of guessing, and every step they take can be inspected and replayed in the graph.
+                  </dd>
+                </div>
               </dl>
+
               <ul class="badges" role="list" aria-label="Tools used">
                 <li>Neo4j</li>
                 <li>Cypher</li>
@@ -102,11 +127,16 @@
                 <li>Graph modelling</li>
                 <li>LLM agents</li>
               </ul>
+
               <p class="project-links">
-                <a href="mailto:joshuaweeyongsun@gmail.com?subject=OCBC%20UI%20graph%20architecture%20notes">Ask for the architecture notes<span class="sr-only"> (email)</span> <span aria-hidden="true">→</span></a>
+                <a href="mailto:joshuaweeyongsun@gmail.com?subject=OCBC%20UI%20graph%20architecture%20notes">
+                  Ask for the architecture notes<span class="sr-only"> (email)</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </p>
             </div>
           </article>
+
 
           <article class="project" id="project-hdb-planting" aria-labelledby="project-hdb-planting-title">
             <figure class="shot shot--green">
